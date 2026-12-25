@@ -1,0 +1,25 @@
+jobs:
+  execute-wa-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Execute Ban & Bug Script
+        run: |
+          python wa_ban_bug_app.py
+        env:
+          GROUP_ID: ${{ secrets.WA_GROUP_ID }}
+          PHONE_NUMBER: ${{ secrets.WA_PHONE_NUMBER }}
+          TARGET_TO_BAN: ${{ secrets.WA_TARGET_TO_BAN }}
